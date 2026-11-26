@@ -1,0 +1,71 @@
+{
+  "_comment": "LADX HC007 batteryless-save patch. Blobs from games/ladx/tools/build_save.py. Stubs in bank-0 free run 0x0091-0x00FF; loader+engine in appended bank 0x40; log sectors A/B = banks 0x44-0x47 / 0x48-0x4B. Header: only 0x148 (2 MiB) changes; CGB flag/mapper/RAM size kept.",
+  "name": "ladx-hc007-cap4",
+  "source": {
+    "path": "../../roms/roms-to-patch/LADX/Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible).gbc",
+    "sha1": "1c091225688d966928cc74336dbef2e07d12a47c"
+  },
+  "output": "../../roms/ladx-hc007-cap4.gbc",
+  "base_rom_size": 1048576,
+  "append_banks": 64,
+  "rom_size_code": 6,
+  "edits": [
+    {
+      "name": "LD SP,DFFF -> boot restore stub",
+      "bank": 0,
+      "addr": "0x0174",
+      "hex": "C3 B6 00"
+    },
+    {
+      "name": "SaveGame call #1 (SAVE & QUIT) -> save + commit",
+      "bank": 1,
+      "addr": "0x40FC",
+      "hex": "CD 91 00"
+    },
+    {
+      "name": "SaveGame call #2 -> save + commit",
+      "bank": 1,
+      "addr": "0x42F5",
+      "hex": "CD 91 00"
+    },
+    {
+      "name": "SaveGame call #3 -> save + commit",
+      "bank": 1,
+      "addr": "0x432F",
+      "hex": "CD 91 00"
+    },
+    {
+      "name": "create-file tail JP 4558 -> commit",
+      "bank": 1,
+      "addr": "0x4B29",
+      "hex": "C3 96 00"
+    },
+    {
+      "name": "erase-file tail JP 4558 -> commit",
+      "bank": 1,
+      "addr": "0x4EA6",
+      "hex": "C3 96 00"
+    },
+    {
+      "name": "copy-file tail JP 4558 -> commit",
+      "bank": 1,
+      "addr": "0x523D",
+      "hex": "C3 96 00"
+    }
+  ],
+  "blobs": [
+    {
+      "name": "bank-0 stubs",
+      "path": "build/stubs-cap4.bin",
+      "bank": 0,
+      "offset": "0x0091"
+    },
+    {
+      "name": "bank 0x40 loader + engine",
+      "path": "build/bank40-cap4.bin",
+      "bank": 64,
+      "offset": "0x0000"
+    }
+  ],
+  "fix_checksums": true
+}

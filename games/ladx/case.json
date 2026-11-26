@@ -1,0 +1,63 @@
+{
+  "slug": "ladx",
+  "title": "The Legend of Zelda: Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible)",
+  "sha1": "1C091225688D966928CC74336DBEF2E07D12A47C",
+  "source_path": "roms/roms-to-patch/LADX/Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible).gbc",
+  "mapper": "MBC5+RAM+BATTERY",
+  "rom_size": 1048576,
+  "patched_rom_size": 2097152,
+  "sram_declared": 32768,
+  "sram_used_verified": 8192,
+  "wram_used_verified": 0,
+  "cgb": true,
+  "cgb_flag": "0x80",
+  "rtc": false,
+  "strategy": "S1 hooks + per-slot A/B flash journal (engine in appended bank 0x40, WRAM0 block backed up to SRAM B000)",
+  "status": "hardware-pass (normal build, GBC)",
+  "output_sha1": "471088f50edb8bf022c48d3c3492e3bdce127eac",
+  "other_patch": {
+    "name": "LADX English - Rev2 (batteryless).bps",
+    "bps_sha1": "2D54FA4749F8B75AC6EF0C11419B513C56C6E00E",
+    "patched_sha1": "1231B271DE025D1585FF61A38AC45EC11B992EC4",
+    "verified_reproduces": true,
+    "hardware": "as shipped: lost at power-off (AA/55). With A9/56 (roms/ladx-probe-a956.gbc): PASS, saves persist, brief freeze on save"
+  },
+  "save": {
+    "region_base": "0xA100",
+    "region_size": "0xB07 (3 slots x 0x3AD)",
+    "slot_stride": "0x3AD",
+    "slot_count": 3,
+    "status_byte": "5-byte marker 01 03 05 07 09 at slot base",
+    "checksum": "none",
+    "magic": "01 03 05 07 09",
+    "write_routine": "01:5E1E SaveGame (callers 01:40FC, 01:42F5, 01:432F); create 01:4B29, erase 01:4EA6, copy 01:523D (JP 4558 tails)",
+    "validate_routine": "01:46AD -> 01:4797 per slot (boot, from 00:01BF)",
+    "load_routine": "not yet mapped (copies SRAM slot to WRAM D800.. on file start)",
+    "delete_routine": "01:4EA6 area (zeroes 0x3A8 payload bytes)",
+    "ram_helper": "00:27C7 (RAM bank 0 + enable before every access)"
+  },
+  "hooks": {
+    "boot_restore": "00:0174 LD SP,DFFF -> JP boot_s (00:00B6); cold boot only (soft reset does not pass it)",
+    "save_hook": "3x CD 1E 5E (01:40FC/42F5/432F) -> CD stubA (00:0091); 3x C3 58 45 (01:4B29/4EA6/523D) -> C3 stubB (00:0096)",
+    "clear_hook": "erase-file tail 01:4EA6 (zero payload is journaled as a record)",
+    "code_bank": "0x40 (loader 4000, engine image 4100, linked at WRAM C600)",
+    "wram_helper": "C600-CCFF block (engine + vars), backed up to SRAM B000-B6FF and restored; stack/FF70 untouched",
+    "backup_sram": "B000-B6FF (outside A100-AC06; static scan: unused)",
+    "log_sector": "A = banks 0x44-0x47, B = banks 0x48-0x4B; 32 x 0x400-byte records per sector at 0x6000-0x7FFF"
+  },
+  "tests": {
+    "synthetic": "games/ladx/tools/test_engine.mjs (NOR model, A9/56 state machine, power cuts, compaction): pass",
+    "after_level": null,
+    "natural_event": "Gearboy noflash: SaveGame(40FC) and create-file(4B29) hooks driven: IME on, WRAM C000-CFFF and SRAM outside B000-B6FF unchanged",
+    "hardware": "normal build: saves retained across power-off, very short freeze (GBC)"
+  },
+  "ips_dir": "games/ladx/ips",
+  "ips_manifest": "games/ladx/ips/manifest.json",
+  "ips_patch": "games/ladx/ips/ladx-hc007.ips",
+  "ips_patch_min": null,
+  "open_questions": [
+    "erase-file 4EA6 / copy-file 523D / SaveGame callers 42F5,432F not driven in Gearboy (static only)",
+    "compaction + sector erase not run on hardware yet (ladx-hc007-cap4 for that)",
+    "later-game play, death, copy/erase on hardware"
+  ]
+}

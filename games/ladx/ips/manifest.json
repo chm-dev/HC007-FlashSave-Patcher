@@ -1,0 +1,51 @@
+{
+  "game": "The Legend of Zelda: Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible)",
+  "source": {
+    "path": "roms/roms-to-patch/LADX/Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 2) (SGB Enhanced) (GB Compatible).gbc",
+    "size": 1048576,
+    "sha1": "1c091225688d966928cc74336dbef2e07d12a47c",
+    "crc32": "06887a34"
+  },
+  "targets": {
+    "normal": {
+      "size": 2097152,
+      "sha1": "471088f50edb8bf022c48d3c3492e3bdce127eac",
+      "crc32": "172dfaa7"
+    },
+    "noflash": {
+      "size": 2097152,
+      "sha1": "cc68f19b7932f1425e1eb7d16dcdebe9c7fcfab7",
+      "crc32": "ffbebd80"
+    },
+    "cap4": {
+      "size": 2097152,
+      "sha1": "fb4707a665027ddc706621b6f5b0e12a6519e8a2",
+      "crc32": "66787430"
+    }
+  },
+  "patches": {
+    "ladx-hc007.ips": {
+      "size": 1048832,
+      "sha1": "8fea32dc40267e96faa428649c6a628991bd4b06",
+      "target": "normal",
+      "padded": true,
+      "recommended": true
+    },
+    "ladx-hc007-noflash.ips": {
+      "size": 1048832,
+      "sha1": "35583f509beec93162ed0bb1022baba3fbd65a97",
+      "target": "noflash",
+      "padded": true,
+      "recommended": false
+    },
+    "ladx-hc007-cap4.ips": {
+      "size": 1048832,
+      "sha1": "f6a782b95c1444b3c20a62aca985131369e93074",
+      "target": "cap4",
+      "padded": true,
+      "recommended": false
+    }
+  },
+  "hardware": "normal build: hardware-pass on GBC (saves retained across power-off, very short freeze, stable at the start of the game). noflash/cap4 not run on hardware.",
+  "generated_by": "patcher/rom_ips.py"
+}

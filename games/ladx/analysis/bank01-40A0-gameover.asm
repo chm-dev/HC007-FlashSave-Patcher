@@ -1,0 +1,85 @@
+40A0: 6B          LD L,E
+40A1: C1          POP BC
+40A2: FE 04       CP 0x04
+40A4: 20 03       JR NZ,0x40A9  ; -> 0x40A9
+40A6: CD D9 44    CALL 0x44D9  ; -> 0x44D9
+40A9: C9          RET
+40AA: CD 2D 41    CALL 0x412D  ; -> 0x412D
+40AD: F0 CC       LDH A,(0xFFCC)
+40AF: E6 B0       AND 0xB0
+40B1: 28 77       JR Z,0x412A  ; -> 0x412A
+40B3: 3E 13       LD A,0x13
+40B5: E0 F2       LDH (0xFFF2),A
+40B7: FA 3F C1    LD A,(0xC13F)
+40BA: FE 01       CP 0x01
+40BC: 28 3B       JR Z,0x40F9  ; -> 0x40F9
+40BE: CD D9 44    CALL 0x44D9  ; -> 0x44D9
+40C1: AF          XOR A
+40C2: EA 6B C1    LD (0xC16B),A
+40C5: EA 6C C1    LD (0xC16C),A
+40C8: FA A5 DB    LD A,(0xDBA5)
+40CB: A7          AND A
+40CC: 28 07       JR Z,0x40D5  ; -> 0x40D5
+40CE: AF          XOR A
+40CF: EA 0A C5    LD (0xC50A),A
+40D2: EA 16 C1    LD (0xC116),A
+40D5: C9          RET
+40D6: AF          XOR A
+40D7: EA 98 DB    LD (0xDB98),A
+40DA: EA 99 DB    LD (0xDB99),A
+40DD: E0 48       LDH (0xFF48),A
+40DF: E0 49       LDH (0xFF49),A
+40E1: EA 97 DB    LD (0xDB97),A
+40E4: E0 47       LDH (0xFF47),A
+40E6: F0 98       LDH A,(0xFF98)
+40E8: EA 9D DB    LD (0xDB9D),A
+40EB: F0 99       LDH A,(0xFF99)
+40ED: EA 9E DB    LD (0xDB9E),A
+40F0: CD AF 52    CALL 0x52AF  ; -> 0x52AF
+40F3: 3E 80       LD A,0x80
+40F5: EA C7 DB    LD (0xDBC7),A
+40F8: C9          RET
+40F9: CD E9 27    CALL 0x27E9  ; -> 0x27E9
+40FC: CD 1E 5E    CALL 0x5E1E  ; -> 0x5E1E
+40FF: CD C2 29    CALL 0x29C2  ; -> 0x29C2
+4102: AF          XOR A
+4103: E0 F5       LDH (0xFFF5),A
+4105: 3E 01       LD A,0x01
+4107: EA AF DB    LD (0xDBAF),A
+410A: CD 25 62    CALL 0x6225  ; -> 0x6225
+410D: CD C6 28    CALL 0x28C6  ; -> 0x28C6
+4110: 3E C7       LD A,0xC7
+4112: E0 40       LDH (0xFF40),A
+4114: EA FD D6    LD (0xD6FD),A
+4117: 3E 07       LD A,0x07
+4119: E0 4B       LDH (0xFF4B),A
+411B: 3E 80       LD A,0x80
+411D: EA 9A DB    LD (0xDB9A),A
+4120: E0 4A       LDH (0xFF4A),A
+4122: 3E 07       LD A,0x07
+4124: E0 A9       LDH (0xFFA9),A
+4126: 3E 70       LD A,0x70
+4128: E0 AA       LDH (0xFFAA),A
+412A: C9          RET
+412B: 48          LD C,B
+412C: 58          LD E,B
+412D: 21 3F C1    LD HL,0xC13F
+4130: CD 6B 6C    CALL 0x6C6B  ; -> 0x6C6B
+4133: F0 CC       LDH A,(0xFFCC)
+4135: E6 0C       AND 0x0C
+4137: 28 05       JR Z,0x413E  ; -> 0x413E
+4139: 7E          LD A,(HL)
+413A: 3C          INC A
+413B: E6 01       AND 0x01
+413D: 77          LD (HL),A
+413E: 5E          LD E,(HL)
+413F: 16 00       LD D,0x00
+4141: 21 2B 41    LD HL,0x412B
+4144: 19          ADD HL,DE
+4145: 7E          LD A,(HL)
+4146: 21 18 C0    LD HL,0xC018
+4149: 22          LD (HL+),A
+414A: 3E 24       LD A,0x24
+414C: 22          LD (HL+),A
+414D: 3E BE       LD A,0xBE
+414F: 22          LD (HL+),A
